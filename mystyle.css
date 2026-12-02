@@ -1,0 +1,99 @@
+* { box-sizing: border-box; }
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    width: 600px;                 
+    font-family: Arial, Helvetica, sans-serif;
+    position: relative;           /* anchor for the X button */
+}
+
+h1 {
+    margin: 0;
+    padding: 14px 40px;           
+    font-size: 1.5rem;
+    text-align: center;           
+    color: navy;
+    background-color: lightblue;
+}
+
+.closeBtn {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    border: none;
+    background: transparent;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.captureBtn, .primaryBtn {
+    display: block;               /* block and auto margins centers a button */
+    margin: 16px auto;
+    padding: 10px 28px;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    background-color: aquamarine;
+    cursor: pointer;
+}
+.captureBtn:hover, .primaryBtn:hover { filter: brightness(0.92); }
+
+form {
+    display: flex;
+    flex-direction: column;       /* stacks children vertically */
+    align-items: center;          /* centers them horizontally */
+    gap: 12px;
+    padding: 0 20px 10px;
+}
+form[hidden] { display: none; }
+
+.jobInfo, .contactInfo {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+/* the divs your createTextFormElements() makes */
+.jobInfo > div, .contactInfo > div {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.jobInfo p, .contactInfo p, form p { margin: 0 0 4px; }
+.jobInfo input, .contactInfo input { width: 80%; padding: 6px; }
+
+form > label {                    /* the two checkboxes */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+textarea { width: 100%; max-width: 500px; padding: 6px; }
+
+.spinner {
+    width: 32px;
+    height: 32px;
+    margin: 12px auto;
+    border: 4px solid #d0e8f2;       /* light ring */
+    border-top-color: navy;          /* the colored part that appears to spin */
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.status { text-align: center; margin: 8px 20px; padding: 8px; border-radius: 6px; }
+.status.success { background: #d4f7dc; color: #14632b; }
+.status.error   { background: #fde0e0; color: #8a1f1f; }
+.status[hidden] { display: none; }

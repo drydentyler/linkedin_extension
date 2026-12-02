@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+    <head>
+        <link rel="stylesheet" href="mystyle.css">
+    </head>
+    <body>
+        <button type="button" id="closeBtn" class="closeBtn" aria-label="Close">&times;</button>
+        <h1>LinkedIn Job Application Logger</h1>
+        <button class="captureBtn" id="captureBtn">Capture</button>
+
+        <form id="captureForm" hidden>
+            <div class="jobInfo"></div>
+            <div class="contactInfo"></div>
+
+            <label>
+                Did you submit a cover letter?
+                <input type="checkbox" id="coverLetter" name="coverLetter">
+            </label>
+
+            <label>
+                LinkedIn Easy Apply?
+                <input type="checkbox" id="easyApply" name="easyApply">
+            </label>
+            
+        
+            <p>
+                <label for="notes">Additional Notes:</label>
+            </p>
+            <textarea id="notes" name="notes" rows="4"></textarea>
+            <br>
+
+            <button id="submitBtn" type="submit">Submit</button>
+        </form>
+        <div id="spinner" class="spinner" role="status" aria-label="Saving" hidden></div>
+        <p id="status" role="status" hidden></p>
+        <script src="popup.js"></script>
+    </body>
+</html>
